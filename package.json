@@ -10,9 +10,9 @@
     "start": "wattpm start -c watt.prod.json"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.19.0"
   },
   "devDependencies": {
-    "wattpm": "3.69.0"
+    "wattpm": "3.81.0"
   }
 }
