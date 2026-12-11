@@ -45,9 +45,9 @@ only in `NODE_ENV`.
 
 ## What is certified
 
-Node 22.19.0, `@taujs/server` 0.39.1, `@taujs/react` 0.9.0, `@taujs/create-taujs` 0.9.0,
-Platformatic (`wattpm`, `@platformatic/node`, `@platformatic/gateway`, `@platformatic/globals`)
-3.69.0, Fastify 5.12.3, Vite 8.3.0. Dated 2026-09-11.
+Node 24.24.0, `@taujs/server` 0.45.1, `@taujs/react` 0.11.0, Platformatic (`wattpm`,
+`@platformatic/node`, `@platformatic/gateway`, `@platformatic/globals`) 3.81.0, Fastify 5.12.8,
+Vite 8.4.2. Dated 2026-12-11.
 
 | Cell | Result |
 | --- | --- |
@@ -58,13 +58,14 @@ Platformatic (`wattpm`, `@platformatic/node`, `@platformatic/gateway`, `@platfor
 | C5 two prefixed applications, isolated HMR | No cross-talk between the attached and the mediated channel; 0 stops / 0 starts |
 | C6 exactly-once development teardown | One Stopping and one Stopped per application; every port silent afterwards |
 | C7 Mode B ownership | Caller route, not-found policy, CSP marker, request identity and Watt logger lineage all intact |
-| C8 build/dist restart loop, watcher scope | No loop with the ruled scope; one watched-source edit gives exactly one restart |
-| C9 admission classification | `Origin` dropped and `Host` rewritten through the Gateway, so Vite's token check does not run there; direct refuses missing and invalid tokens |
+| C8 build/dist restart loop, watcher scope | With the ruled scope a write to `dist/` causes no restart and one watched-source edit gives exactly one restart |
+| C9 admission classification | Through the Gateway `Origin` is forwarded and `Host` rewritten: a browser dial with a missing or invalid token is refused, a client that sends no `Origin` connects without a token; direct refuses missing and invalid tokens |
 
 Each cell holds one of the guide's contracts against this runtime and these pins. C9 is a
-classification rather than a defect: behind a rewriting proxy the requirement is a trusted
-development network, as the [`server.hmrTransport`
-reference](https://taujs.dev/reference/taujs-config/#serverhmrtransport) states.
+classification rather than a defect: a client that sends no `Origin` is admitted through the
+Gateway without a token, so the requirement is a trusted development network, as the
+[`server.hmrTransport` reference](https://taujs.dev/reference/taujs-config/#serverhmrtransport)
+states.
 
 ## What is not covered
 
